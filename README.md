@@ -1,17 +1,15 @@
 # MiraHomes
 
-## Version-specific downloads
+## Downloads and compatibility
 
-| Paper target | Java | Final JAR | Download |
+| Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
-| **1.18.2** | 17 | `MiraHomes_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-Homes/releases/download/dev-1.18.2/MiraHomes_1.18.2.jar) |
-| **1.21.11–26.2** | 21 baseline; modern server may require Java 25 | `MiraHomes_1.21.11-26.2.jar` | [Download modern JAR](https://github.com/FiveSOCE/Mira-Homes/releases/download/compat-modern-1.21.11-26.2/MiraHomes_1.21.11-26.2.jar) |
+| **Paper 1.18.2** | 17 | `MiraHomes_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-Homes/releases/download/dev-1.18.2/MiraHomes_1.18.2.jar) |
+| **Paper 1.21.11–26.2** | Java 21 baseline; Paper 26.2 may require Java 25 | `MiraHomes_1.21.11-26.2.jar` | [Download modern JAR](https://github.com/FiveSOCE/Mira-Homes/releases/download/compat-modern-1.21.11-26.2/MiraHomes_1.21.11-26.2.jar) |
 
-Both version-specific JARs have passed CI and their release assets have been verified. Full gameplay testing and intermediate Paper 1.19–1.21.10 compatibility are not yet certified.
+Install only one versioned JAR. Release assets are published; complete in-game compatibility is not implied by compilation.
 
 [Legacy source](https://github.com/FiveSOCE/Mira-Homes/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-Homes) · [All releases](https://github.com/FiveSOCE/Mira-Homes/releases)
-
-MiraHomes provides a paginated home-selection GUI for existing EssentialsX home locations. It delegates all underlying teleport logic, warmup, permissions, cooldown and storage to EssentialsX.
 
 ## Dependencies
 
@@ -56,10 +54,3 @@ MiraHomes owns the menu only. EssentialsX owns the teleport. MiraCosmetics owns 
 
 No teleport particles are spawned merely because a GUI command was accepted, preventing false-positive or duplicate effects when Essentials denies, delays or later completes a teleport.
 
-## Building
-
-```bash
-gradle clean build
-```
-
-The output JAR is created in `build/libs/`.
