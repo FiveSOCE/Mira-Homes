@@ -9,10 +9,10 @@ import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 
-public final class MiraHomesPlugin extends JavaPlugin {
+public class MiraHomesPlugin extends JavaPlugin {
     private static final LegacyComponentSerializer LEGACY =
             LegacyComponentSerializer.legacyAmpersand();
-    private static final String CHAT_PREFIX = "&5&lMira &8>> &r";
+    private static final String CHAT_PREFIX = "&5&lValkyria &8>> &r";
 
     @Override
     public void onEnable() {
@@ -20,7 +20,7 @@ public final class MiraHomesPlugin extends JavaPlugin {
 
         Plugin essentialsPlugin = getServer().getPluginManager().getPlugin("Essentials");
         if (!(essentialsPlugin instanceof IEssentials essentials)) {
-            getLogger().severe("EssentialsX 2.22.0+ is required. Disabling MiraHomes.");
+            getLogger().severe("EssentialsX 2.22.0+ is required. Disabling ValkyriaHomes.");
             getServer().getPluginManager().disablePlugin(this);
             return;
         }
@@ -30,12 +30,12 @@ public final class MiraHomesPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new HomeGuiListener(gui), this);
         getServer().getPluginManager().registerEvents(new HomeCommandBridgeListener(gui), this);
 
-        PluginCommand command = getCommand("mhomes");
+        PluginCommand command = getCommand("valkyriahomes");
         if (command != null) {
             command.setExecutor((sender, cmd, label, args) -> {
                 if (!(sender instanceof org.bukkit.entity.Player player)) {
                     sender.sendMessage(LEGACY.deserialize(
-                            CHAT_PREFIX + "&cMiraHomes can only be opened by a player."));
+                            CHAT_PREFIX + "&cValkyriaHomes can only be opened by a player."));
                     return true;
                 }
                 gui.open(player);
@@ -43,7 +43,7 @@ public final class MiraHomesPlugin extends JavaPlugin {
             });
         }
 
-        getLogger().info("MiraHomes v" + getPluginMeta().getVersion()
+        getLogger().info("ValkyriaHomes v" + getPluginMeta().getVersion()
                 + " enabled. Successful home teleports are visualized by MiraCosmetics when installed.");
     }
 }

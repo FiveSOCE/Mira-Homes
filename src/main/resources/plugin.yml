@@ -1,17 +1,23 @@
-name: MiraHomes
+name: ValkyriaHomes
+provides: [MiraHomes]
 version: 0.1.2
-main: com.mira.homes.MiraHomesPlugin
+main: com.valkyria.homes.ValkyriaHomesPlugin
 api-version: '1.21'
 authors: [FiveS]
-description: EssentialsX-backed GUI homes for the Mira plugin ecosystem.
+description: EssentialsX-backed GUI homes for the Valkyria plugin ecosystem.
 depend: [Essentials]
 softdepend: [MiraCosmetics]
 commands:
-  mhomes:
-    description: Open the MiraHomes GUI.
-    usage: /mhomes
-    aliases: [mhome]
+  valkyriahomes:
+    aliases: [mhomes, mhome, mirahomes, vhomes]
+    description: Open the ValkyriaHomes GUI.
+    usage: /valkyriahomes
     permission: mirahomes.use
 permissions:
   mirahomes.use:
     default: true
+
+  valkyriahomes.use:
+    default: false
+    children:
+      mirahomes.use: true
