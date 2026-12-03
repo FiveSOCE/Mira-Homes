@@ -5,9 +5,9 @@
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
 | **Paper 1.18.2** | 17 | `MiraHomes_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-Homes/releases/download/dev-1.18.2/MiraHomes_1.18.2.jar) |
-| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaHomes_1.21.11-26.3.jar` | [Download modern ValkyriaHomes JAR](https://github.com/FiveSOCE/Valkyria-Homes/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaHomes_1.21.11-26.3.jar) |
+| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaHomes_1.21.11-26.3.jar` | [Download modern JAR](https://github.com/FiveSOCE/Valkyria-Homes/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaHomes_1.21.11-26.3.jar) |
 
-**Build status:** Modern compatibility jobs, baseline build and release download verification passed in CI. In-game migration testing remains outstanding.
+**Build status:** Modern build passed ([CI run 47097161412](https://github.com/FiveSOCE/Valkyria-Homes/actions/runs/47097161412)), source `b063c65`. Published JAR SHA-256: `d05b36b80c4a1568cca3f04437dd7c6fe0294482729702be3d0175003caa91fb`. Live integration testing remains outstanding.
 
 **Installation:** Back up plugin data, remove older JAR copies and install only the build matching your server. Never install both builds together.
 
@@ -59,3 +59,9 @@ No teleport particles are spawned merely because a GUI command was accepted, pre
 ## Migration compatibility
 
 New command `/valkyriahomes` retains aliases `mhomes, mhome, mirahomes, vhomes`. Legacy `MiraHomes` identity, Java API classes and `mirahomes.*` permissions remain supported. Existing data is copied from `plugins/MiraHomes/` without overwriting destination files. EssentialsX data remains authoritative and untouched. Back up before migration.
+
+## Seasons integration verification (modern build)
+
+Clears homes for known Bukkit players through EssentialsX; offline account coverage and durable saves require runtime validation.
+
+Use only on a disposable staging server until full integration testing passes.
