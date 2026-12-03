@@ -46,4 +46,24 @@ public class MiraHomesPlugin extends JavaPlugin {
         getLogger().info("ValkyriaHomes v" + getPluginMeta().getVersion()
                 + " enabled. Successful home teleports are visualized by MiraCosmetics when installed.");
     }
+
+    public void validateSeasonReset(String target,String season)throws Exception{
+        if(!"HOMES".equals(target)||season==null||!season.matches("[A-Za-z0-9_-]{1,48}")||!org.bukkit.Bukkit.isPrimaryThread()||!getServer().getOnlinePlayers().isEmpty())throw new IllegalStateException("Invalid seasonal reset");
+        var ess = (IEssentials)getServer().getPluginManager().getPlugin("Essentials");
+        if(ess==null||!((Plugin)ess).isEnabled())throw new IllegalStateException("Essentials unavailable");
+        for(var player: getServer().getOfflinePlayers()){
+            var user=ess.getUser(player.getUniqueId());
+            if(user!=null){user.getClass().getMethod("delHome",String.class);user.getClass().getMethod("getHomes");}
+        }
+    }
+    public void resetSeasonData(String target,String season)throws Exception{
+        validateSeasonReset(target,season);
+        var ess=(IEssentials)getServer().getPluginManager().getPlugin("Essentials");
+        for(var player:getServer().getOfflinePlayers()){
+            var user=ess.getUser(player.getUniqueId());
+            if(user==null)continue;
+            for(String home:new java.util.ArrayList<>(user.getHomes()))user.getClass().getMethod("delHome",String.class).invoke(user,home);
+            if(!user.getHomes().isEmpty())throw new IllegalStateException("Homes remain for "+player.getUniqueId());
+        }
+    }
 }
